@@ -13,8 +13,12 @@ import { categoriesSchema, handleCategories } from "./tools/categories.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PINE_ROOT = resolve(__dirname, "../..");
-const MANUAL_PATH = resolve(PINE_ROOT, "manual");
-const DOCS_PATH = resolve(PINE_ROOT, "docs");
+const MANUAL_PATH = process.env.PINE_MANUAL_PATH
+  ? resolve(process.env.PINE_MANUAL_PATH)
+  : resolve(PINE_ROOT, "manual");
+const DOCS_PATH = process.env.PINE_DOCS_PATH
+  ? resolve(process.env.PINE_DOCS_PATH)
+  : resolve(PINE_ROOT, "docs");
 
 async function main() {
   // Load structured JSON reference and markdown docs

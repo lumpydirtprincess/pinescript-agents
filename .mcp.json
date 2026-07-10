@@ -3,7 +3,11 @@
     "pinescript": {
       "command": "npx",
       "args": ["tsx", "docs/server/src/index.ts"],
-      "cwd": "/Users/hartman/Dropbox/TomHartman.ca/TradersPost/Projects/pinescript-agents/docs/server"
+      "cwd": "D:/its-spinal/pinescript-agents",
+      "env": {
+        "PINE_MANUAL_PATH": "D:/its-spinal/pine docs/reference manual",
+        "PINE_DOCS_PATH": "D:/its-spinal/pine docs/user manual"
+      }
     }
   }
 }
