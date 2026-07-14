@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `.mcp.json` had hardcoded developer-machine Windows paths (`D:/its-spinal/...`) for the Pine docs MCP server, breaking it on any other machine. Removed the overrides so it uses its built-in defaults (`docs/manual`, `docs/docs`), which already ship in this repo.
+- Added `.claude-plugin/marketplace.json` so the plugin (subagents in `agents/`, hooks in `hooks/hooks.json`) can be persistently installed via `/plugin marketplace add` + `/plugin install`, not just loaded per-session with `--plugin-dir`.
+- Removed dead legacy config left over from before the plugin restructure: `.claude/hooks.json`, `.claude/hooks/`, `.claude/commands/`, `.claude/skills/`. These used a non-standard schema that never wired into Claude Code's real hook system and were fully superseded by the working root-level `agents/`, `skills/`, `hooks/`.
+- Removed a stray cloud-sync conflict file (`CLAUDE (Tom Hartman's conflicted copy 2025-12-08).md`) that was never the active `CLAUDE.md`.
+- Updated `README.md` Quick Start and Project Structure to describe the actual current setup (plugin install, root-level `skills/`/`agents/`/`hooks/`) instead of the stale pre-plugin instructions.
+
 ## [1.3.0] - 2025-12-18
 
 ### Added
