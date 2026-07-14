@@ -6,14 +6,20 @@ A comprehensive Pine Script development environment powered by Claude Code's Ski
 
 ## 🚀 Quick Start
 
+This repo is structured as a **Claude Code plugin** (`.claude-plugin/plugin.json`), with a docs MCP server, skills, subagents, and hooks that all need to be connected — cloning the repo alone only gets you the skills and MCP server automatically. Full setup:
+
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/TradersPost/pinescript-agents.git
+   git clone https://github.com/lumpydirtprincess/pinescript-agents.git
    cd pinescript-agents
    ```
 
-2. **Install dependencies** (for YouTube video analysis)
+2. **Install dependencies**
    ```bash
+   # Docs MCP server (Node/TypeScript)
+   cd docs/server && npm install && cd ../..
+
+   # YouTube video analysis (Python)
    pip install -r requirements.txt
 
    # Also need FFmpeg for audio processing (optional, for Whisper fallback)
@@ -21,20 +27,27 @@ A comprehensive Pine Script development environment powered by Claude Code's Ski
    # Ubuntu: sudo apt install ffmpeg
    ```
 
-3. **Open in your IDE with Claude Code**
-   ```bash
-   # VS Code with Claude extension
-   code .
+3. **Load the plugin so everything connects (skills, subagents, hooks, MCP)**
 
-   # Or use Claude Code CLI
+   Skills (`skills/`) and the docs MCP server (`.mcp.json`) auto-load just by opening the repo. The subagents (`agents/`) and validation hooks (`hooks/hooks.json`) require the plugin to be formally loaded — pick one:
+
+   ```bash
+   # Option A: session-only, for active development
+   claude --plugin-dir /path/to/pinescript-agents
+
+   # Option B: persistent install (survives future sessions on this machine)
    claude
+   > /plugin marketplace add lumpydirtprincess/pinescript-agents
+   > /plugin install pinescript@pinescript-agents
    ```
+
+   After a persistent install, commands are namespaced, e.g. `/pinescript:start`.
 
 4. **Just type "start" in Claude chat**
    ```
    start
    ```
-   This launches an interactive guide that helps you:
+   This activates the `start` skill, which launches an interactive guide that helps you:
    - Create custom scripts
    - Analyze YouTube videos
    - Choose from templates
@@ -95,23 +108,27 @@ You: "Build a complete trading system with backtesting"
 
 ```
 pinescript-agents/
-├── .claude/
-│   ├── skills/          # AI skill configurations (SKILL.md files)
-│   ├── commands/         # Slash commands (start, create, video, etc.)
-│   └── hooks/            # System hooks for commands
+├── .claude-plugin/
+│   ├── plugin.json        # Plugin manifest
+│   └── marketplace.json   # Self-referential marketplace (for /plugin install)
+├── skills/                # AI skill configurations (SKILL.md files) - auto-loaded
+├── agents/                # Subagents (beginner-helper, pine-reviewer, pine-explorer)
+├── hooks/                 # Plugin hooks (pine validation, session init)
+├── scripts/               # Scripts invoked by hooks
+├── .mcp.json              # Docs MCP server config - auto-loaded
 ├── docs/
-│   ├── docs/             # User guide (concepts, language, FAQ, errors)
-│   ├── manual/           # Complete Pine Script v6 reference
-│   └── server/           # MCP documentation server
-├── templates/            # Ready-to-use templates
-│   ├── indicators/       # Indicator templates
-│   ├── strategies/       # Strategy templates
-│   └── utilities/        # Helper functions
-├── projects/             # Your Pine Script projects
-├── examples/             # Example scripts
-├── tools/                # Utility scripts
-├── CLAUDE.md             # Claude Code instructions
-└── CHANGELOG.md          # Version history
+│   ├── docs/              # User guide (concepts, language, FAQ, errors)
+│   ├── manual/            # Complete Pine Script v6 reference
+│   └── server/            # MCP documentation server
+├── templates/             # Ready-to-use templates
+│   ├── indicators/        # Indicator templates
+│   ├── strategies/        # Strategy templates
+│   └── utilities/         # Helper functions
+├── projects/              # Your Pine Script projects
+├── examples/              # Example scripts
+├── tools/                 # Utility scripts
+├── CLAUDE.md              # Claude Code instructions
+└── CHANGELOG.md           # Version history
 ```
 
 ## 💡 Usage Examples

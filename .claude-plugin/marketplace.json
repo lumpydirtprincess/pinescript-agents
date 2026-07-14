@@ -1,0 +1,13 @@
+{
+  "name": "pinescript-agents",
+  "owner": {
+    "name": "lumpydirtprincess"
+  },
+  "plugins": [
+    {
+      "name": "pinescript",
+      "source": "./",
+      "description": "Pine Script v6 development assistant with skills for indicators, strategies, debugging, backtesting, optimization, and publishing"
+    }
+  ]
+}
