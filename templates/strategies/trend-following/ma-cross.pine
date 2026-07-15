@@ -22,7 +22,7 @@ takeProfitPerc = input.float(5.0, "Take Profit %", minval=0.1, step=0.1, group="
 
 // Filter Settings
 useVolumeFilter = input.bool(true, "Use Volume Filter", group="Filters",
-                             tooltip="Only trade when volume is above average")
+ tooltip="Only trade when volume is above average")
 volumeMultiplier = input.float(1.2, "Volume Multiplier", minval=0.1, group="Filters")
 
 // ============================================================================
