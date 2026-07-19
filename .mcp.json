@@ -2,7 +2,12 @@
   "mcpServers": {
     "pinescript": {
       "command": "npx",
-      "args": ["tsx", "docs/server/src/index.ts"]
+      "args": ["tsx", "src/index.ts"],
+      "cwd": "${CLAUDE_PLUGIN_ROOT}/docs/server",
+      "env": {
+        "PINE_MANUAL_PATH": "${CLAUDE_PLUGIN_ROOT}/docs/reference manual",
+        "PINE_DOCS_PATH": "${CLAUDE_PLUGIN_ROOT}/docs/user-manual"
+      }
     }
   }
 }
