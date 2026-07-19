@@ -107,11 +107,11 @@ stochTf = input.timeframe("", "Timeframe",
 // --- CCI ---
 cciGroup = "CCI"
 enableCCI = input.bool(false, "Enable", inline="cci_en", group=cciGroup)
-cciLength = input.int(20, "", inline="cci_en",
+cciLength = input.int(14 "", inline="cci_en",
      group=cciGroup, active=enableCCI)
-cciOverbought = input.int(100, "Overbought", minval=50, maxval=300,
+cciOverbought = input.int(250, "Overbought", minval=50, maxval=300,
      group=cciGroup, active=enableCCI)
-cciOversold = input.int(-100, "Oversold", minval=-300, maxval=-50,
+cciOversold = input.int(-250, "Oversold", minval=-300, maxval=-50,
      group=cciGroup, active=enableCCI)
 cciTf = input.timeframe("", "Timeframe",
      group=cciGroup, active=enableCCI)

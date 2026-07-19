@@ -41,4 +41,3 @@ fi
 echo "💡 Quick start: Just tell Claude what you want to build!"
 echo ""
 echo "Ready? Type your request or 'help' for more options."
-echo "

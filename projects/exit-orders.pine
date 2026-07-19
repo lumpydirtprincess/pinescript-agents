@@ -709,7 +709,7 @@ profit_settings = ProfitSettings.new(
      i_use_trail_tp, i_trail_tp_activation, i_trail_tp_offset,
      i_trigger_price)
 
-// Session Inputs
+// Session Inputs/ time filters
 i_use_session1 = input.bool(true, 'Session 1', inline = 's1', group = g_sessions, tooltip = 'Trading window for Session 1.\nTrades only taken when at least one enabled session is active.\nTimezone set in Global Settings.', display = display.none)
 i_session1 = input.session('0930-1600', '', inline = 's1', group = g_sessions, active = i_use_session1, display = display.none)
 i_session1_close = input.bool(false, 'Close', inline = 's1', group = g_sessions, active = i_use_session1, tooltip = 'Close all positions when Session 1 ends.', display = display.none)
